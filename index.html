@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Coding By CodingNepal - youtube.com/codingnepal -->
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
@@ -8,17 +7,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="script.js" defer></script>
   </head>
+
   <body>
     <div class="wrapper">
       <header>
         <h2>El Piano de Sasarulete</h2>
         <div class="column volume-slider">
-          <span>Vol.</span><input type="range" min="0" max="1" value="0.5" step="any">
+          <span>Vol.</span>
+          <input type="range" min="0" max="1" value="0.5" step="any">
         </div>
         <div class="column keys-checkbox">
-          <span>Teclas</span><input type="checkbox" checked>
+          <span>Teclas</span>
+          <input type="checkbox" checked>
         </div>
       </header>
+
+      <!-- 🔥 NUEVO: Panel para ingresar F0 -->
+      <div class="column freq-generator" style="margin-top: 20px; display:flex; gap:10px; align-items:center;">
+        <span style="color:#ffd2dd;">F₀ (Hz)</span>
+        <input id="freqInput" type="number" min="20" max="20000" value="261.63" 
+               style="width:120px; padding:5px; border-radius:6px; border:1px solid #ff8fa1;">
+        <button id="applyFreq" 
+                style="padding:6px 12px; border:none; border-radius:6px; background:#ff4d85; color:white; cursor:pointer;">
+          Aplicar
+        </button>
+      </div>
+
       <ul class="piano-keys">
         <li class="key white" data-key="a"><span>a</span></li>
         <li class="key black" data-key="w"><span>w</span></li>
