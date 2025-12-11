@@ -1,0 +1,214 @@
+/* Import Google font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Fondo estilo retro oscuro */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b0002, #1a0008, #120005);
+}
+
+/* Caja del piano estilo sinte rojo jet 80s */
+.wrapper {
+  padding: 35px 40px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #640014, #8b001b, #550010);
+  box-shadow: 0 0 25px rgba(255, 0, 50, 0.35), inset 0 0 20px rgba(255, 40, 80, 0.3);
+  border: 2px solid rgba(255, 40, 60, 0.4);
+}
+
+/* HEADER */
+.wrapper header {
+  display: flex;
+  color: #ffb0b0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h2 {
+  font-size: 1.6rem;
+  text-shadow: 0 0 10px rgba(255, 60, 60, 0.7);
+}
+
+header .column {
+  display: flex;
+  align-items: center;
+}
+
+header span {
+  font-weight: 500;
+  margin-right: 15px;
+  font-size: 1.19rem;
+}
+
+/* SLIDER DEL VOLUMEN (blanco -> rosa -> rojo suave) */
+.volume-slider input {
+  outline: none;
+  border-radius: 30px;
+  width: 120px;
+  height: 6px;
+  background: linear-gradient(90deg, #ffffff, #ffb0c7, #ff4d6a);
+  accent-color: #ff6a7c;
+  cursor: pointer;
+}
+
+/* BOTÓN DE TECLAS (checkbox) */
+.keys-checkbox input {
+  height: 30px;
+  width: 60px;
+  cursor: pointer;
+  appearance: none;
+  position: relative;
+  background: #3a3a3a;
+  border-radius: 30px;
+  transition: background 0.3s ease;
+  border: 2px solid #5a5a5a;
+}
+
+/* ON = rosado brillante */
+.keys-checkbox input:checked {
+  background: #ff4d85;
+  border-color: #ff7aa4;
+  box-shadow: 0 0 10px rgba(255, 80, 150, 0.7);
+}
+
+/* Botón deslizante */
+.keys-checkbox input::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c7c7c7;
+  transform: translateY(-50%);
+  transition: all 0.3s ease;
+}
+
+/* Cuando está ON */
+.keys-checkbox input:checked::before {
+  left: 35px;
+  background: #ffe3ef;
+}
+
+/* Hover de boton */
+.keys-checkbox input:hover {
+  filter: brightness(1.2);
+}
+
+/* PIANO KEYS */
+.piano-keys {
+  display: flex;
+  list-style: none;
+  margin-top: 40px;
+}
+
+/* Teclas negras */
+.piano-keys .key {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.piano-keys .black {
+  z-index: 2;
+  width: 44px;
+  height: 140px;
+  margin: 0 -22px 0 -22px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(#1a0004, #000);
+  box-shadow: 0 4px 8px rgba(255, 0, 60, 0.3);
+}
+
+.piano-keys .black.active {
+  background: linear-gradient(to bottom, #000, #2b0010);
+  box-shadow: inset -5px -10px 10px rgba(255, 60, 120, 0.25);
+}
+
+/* Teclas blancas */
+.piano-keys .white {
+  height: 230px;
+  width: 70px;
+  border-radius: 8px;
+  border: 1px solid #5c000a;
+  background: linear-gradient(#fff 96%, #f7e4e4 4%);
+  box-shadow: 0 4px 10px rgba(255, 0, 50, 0.25);
+}
+
+.piano-keys .white.active {
+  background: linear-gradient(to bottom, #ffffff 0%, #f0dede 100%);
+  box-shadow: inset -5px 5px 20px rgba(255, 70, 110, 0.3);
+}
+
+.piano-keys .key span {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  color: #ff8fa1;
+  font-size: 1.13rem;
+  text-align: center;
+}
+
+.piano-keys .key.hide span {
+  display: none;
+}
+
+.piano-keys .black span {
+  bottom: 13px;
+  color: #ffb3c4;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 815px) {
+  .wrapper {
+    padding: 25px;
+  }
+  header {
+    flex-direction: column;
+  }
+  header :where(h2, .column) {
+    margin-bottom: 13px;
+  }
+  .volume-slider input {
+    max-width: 100px;
+  }
+  .piano-keys {
+    margin-top: 20px;
+  }
+  .piano-keys .key:where(:nth-child(9), :nth-child(10)) {
+    display: none;
+  }
+  .piano-keys .black {
+    height: 100px;
+    width: 40px;
+    margin: 0 -20px;
+  }
+  .piano-keys .white {
+    height: 180px;
+    width: 60px;
+  }
+}
+
+@media screen and (max-width: 615px) {
+  .piano-keys .key:nth-child(13),
+  .piano-keys .key:nth-child(14),
+  .piano-keys .key:nth-child(15),
+  .piano-keys .key:nth-child(16),
+  .piano-keys .key :nth-child(17) {
+    display: none;
+  }
+  .piano-keys .white {
+    width: 50px;
+  }
+}
